@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PedroDólar — Banco Escolar</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-screen" class="screen center-screen">
+    <div class="card auth-card">
+      <div class="brand-row">
+        <div class="brand-logo">PD</div>
+        <div>
+          <h1 class="brand">PedroDólar</h1>
+          <div class="subtitle">Banco escolar — VSCode (HTML, CSS, JS)</div>
+        </div>
+      </div>
+
+      <label class="input-label">Usuario</label>
+      <input id="login-username" class="input" placeholder="Profesor o nombre estudiante">
+
+      <label class="input-label">Contraseña</label>
+      <input id="login-password" type="password" class="input" placeholder="Contraseña">
+
+      <div class="row gap">
+        <button id="btn-login" class="btn primary">Iniciar sesión</button>
+        <button id="btn-demo" class="btn ghost">Entrar como invitado</button>
+      </div>
+      <p class="tiny">Credenciales profesor: <strong>profesor / pedroAdmin2025</strong> — Contraseña demo estudiantes: <strong>1234</strong></p>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="main-screen" class="screen hidden">
+    <aside class="sidebar">
+      <div class="brand-mini">PedroDólar</div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-panel="dashboard">Inicio</button>
+        <button class="nav-btn" data-panel="students">Estudiantes</button>
+        <button class="nav-btn" data-panel="accounts">Cuentas</button>
+        <button class="nav-btn" data-panel="loans">Préstamos</button>
+        <button class="nav-btn" data-panel="store">Tienda</button>
+        <button class="nav-btn" data-panel="history">Historial</button>
+        <button class="nav-btn" data-panel="settings">Configuración</button>
+      </nav>
+
+      <div class="version-switch">
+        <label>Clase</label>
+        <select id="app-version">
+          <option value="physics">Física</option>
+          <option value="math">Matemáticas</option>
+        </select>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div id="mini-name">Usuario</div>
+          <div id="mini-balance">0 PD</div>
+        </div>
+        <button id="btn-logout" class="btn ghost small">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div id="panel-title">Inicio</div>
+        <div class="top-actions">
+          <button id="btn-export" class="btn small">Exportar</button>
+          <button id="btn-import-toggle" class="btn small ghost">Importar</button>
+        </div>
+      </header>
+
+      <!-- PANELS -->
+      <section id="dashboard" class="panel active-panel">
+        <div class="card">
+          <h3>Resumen</h3>
+          <div class="grid-3">
+            <div class="stat-card"><div class="stat-value" id="stat-students">0</div><div class="stat-label">Estudiantes</div></div>
+            <div class="stat-card"><div class="stat-value" id="stat-money">0 PD</div><div class="stat-label">Total en circulación</div></div>
+            <div class="stat-card"><div class="stat-value" id="stat-trans">0</div><div class="stat-label">Transacciones</div></div>
+          </div>
+
+          <div class="card muted actions-quick">
+            <h4>Acciones rápidas (profesor)</h4>
+            <div class="row gap">
+              <button id="btn-bulk-add" class="btn">Añadir PD a seleccionados</button>
+              <button id="btn-bulk-sub" class="btn">Restar PD a seleccionados</button>
+              <button id="btn-reset" class="btn danger">Reiniciar sistema</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="panel">
+        <div class="card">
+          <h3>Lista de estudiantes</h3>
+
+          <div class="controls-row">
+            <select id="filter-grade" class="input">
+              <option value="all">Todos los grados</option>
+              <option value="9">Noveno</option>
+              <option value="10">Décimo</option>
+              <option value="11">Undécimo</option>
+            </select>
+
+            <input id="search-student" class="input" placeholder="Buscar por nombre">
+            <label class="inline"><input type="checkbox" id="select-all"> Seleccionar todo</label>
+          </div>
+
+          <div class="table-wrap scrollable" id="students-scroll">
+            <table id="students-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Nombre</th>
+                  <th>Grado</th>
+                  <th>Balance</th>
+                  <th>Gastado</th>
+                  <th>Recibido</th>
+                  <th>Préstamo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="accounts" class="panel">
+        <div class="card">
+          <h3>Cuentas</h3>
+          <div id="accounts-list" class="scrollable"></div>
+        </div>
+      </section>
+
+      <section id="loans" class="panel">
+        <div class="card">
+          <h3>Préstamos</h3>
+          <p>Máximo por préstamo: <strong>600 PD</strong></p>
+
+          <label class="label">Monto (PD)</label>
+          <input id="loan-amount" class="input" type="number" min="1" max="600" placeholder="Ej: 200">
+
+          <label class="label">Plazo (meses)</label>
+          <input id="loan-months" class="input" type="number" min="1" max="12" value="3">
+
+          <div class="row gap">
+            <button id="btn-simulate-loan" class="btn">Simular</button>
+            <button id="btn-request-loan" class="btn">Solicitar préstamo</button>
+          </div>
+
+          <div id="loan-result" class="muted"></div>
+        </div>
+      </section>
+
+      <section id="store" class="panel">
+        <div class="card">
+          <h3>Tienda</h3>
+          <div id="store-grid" class="store-grid scrollable"></div>
+        </div>
+      </section>
+
+      <section id="history" class="panel">
+        <div class="card">
+          <h3>Historial</h3>
+          <div id="history-list" class="scrollable"></div>
+        </div>
+      </section>
+
+      <section id="settings" class="panel">
+        <div class="card">
+          <h3>Configuración</h3>
+          <div class="row gap">
+            <button id="btn-clear-local" class="btn ghost">Eliminar datos local</button>
+            <button id="btn-export-all" class="btn ghost">Exportar todo</button>
+          </div>
+
+          <textarea id="import-json" class="input mono hidden" placeholder='Pega aquí el JSON y pulsa "Importar datos"'></textarea>
+          <div class="row gap">
+            <button id="btn-do-import" class="btn">Importar datos (desde textarea)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
